@@ -33,6 +33,28 @@ Le linter contrôle :
 - **Erreurs bloquantes** : caractères de contrôle interdits (`\x00`, `\t`), balises `\x1bK`/`\x1bH` résiduelles ou `\x1bC*`/`\x1bh*` mal formées, échec d'encodage `cp932`, kana/kanji résiduels et dépassement de taille binaire.
 - **Avertissements** : lignes longues (> 40 car. ou monolignes > 35 car., suivi Issue #2) et écarts terminologiques définis dans `outils/glossaire.json`.
 
+## Pipeline images Nitro2D (`images_tool.py`)
+
+`images_tool.py` gère l'extraction, la réinjection et l'inventaire des ressources graphiques Nitro2D (`.ncgr` et `.nnstga` au format `NTGA`, avec décompression/recompression **LZ10** et appariement automatique de la palette `.nclr`). Dépendances : `ndspy` et `Pillow` (inclus dans `outils/requirements.txt`).
+
+```
+# Générer le manifeste (161 fichiers déjà traduits + 175 candidats UI)
+python3 outils/images_tool.py manifest MaROM_JP.nds --rom-fr MaROM_FR.nds -o images/manifest.json
+
+# Extraire les 175 images UI candidates en PNG
+python3 outils/images_tool.py extract MaROM_JP.nds dossier_png/ --manifest images/manifest.json --only-candidates
+
+# Réinjecter les PNG modifiés dans une copie de la ROM (palettes NCLR/NTGA, géométrie et LZ10 préservés)
+python3 outils/images_tool.py repack MaROM_FR.nds dossier_png/ FabStyle_FR_img.nds
+```
+
+Garde-fous intégrés :
+- Les `.ncgr` sont extraits en PNG indexés (`mode P`, transparence sur l'index `0`) pour un round-trip sans perte ; les PNG édités en RVB/RVBA sont strictement quantifiés sur la palette `NCLR` d'origine.
+- Les `.nnstga` (`A3I5`, `A5I3`, `PLTT16`) conservent exactement leur en-tête `NTGA` de 48 octets et leur palette BGR555 intégrée.
+- Chaque fichier compressé LZ10 est vérifié après recompression (taille décompressée strictement identique à l'original).
+
+Voir aussi [images/README.md](../images/README.md) et [docs/4-images.md](../docs/4-images.md).
+
 ## Ce qui a été testé
 
 - Sur la ROM française, extraire puis réinsérer redonne un fichier identique, octet pour octet.
