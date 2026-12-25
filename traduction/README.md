@@ -1,8 +1,15 @@
 # Traduction
 
-Les textes ne sont pas encore publiés. Cette page liste ce qui est prévu :
+Les textes français, extraits de la ROM traduite.
 
-- `traduction_fr.json` : les textes français ;
-- `batches/` : les lots de traduction.
+- `dialogues.json` : les 16 879 messages, rangés par fichier du jeu (`msgsec000` à `msgsec184`).
+- `donnees.json` : objets, personnages, boutiques, glossaire, mails, coiffures et maquillages.
 
-Le texte japonais complet du jeu ne sera pas publié, car il appartient à Koei Tecmo Games. Chacun peut l'extraire de sa propre ROM.
+## Corriger un texte
+
+- Garder les codes comme `\u0005` ou `\u001b` : le jeu s'en sert pour les pauses et les couleurs.
+- `\n` est un retour à la ligne.
+- Ne pas ajouter ni supprimer de message : leur ordre compte.
+- Ne pas mettre d'accents.
+
+Le texte japonais du jeu n'est pas publié, car il appartient à Koei Tecmo Games. Chacun peut l'extraire de sa propre ROM avec l'outil de la branche `outils`.
