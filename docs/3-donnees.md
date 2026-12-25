@@ -11,6 +11,8 @@ Les fichiers `Data/GameData/*.bin` fonctionnent autrement que les dialogues : ch
 | `shopdata.bin`, `strategydata.bin` | Boutiques et promotions |
 | `MailData.bin` | Mails |
 
+Chaque fichier est une suite de fiches de même taille. Par exemple, une fiche de `itemdata.bin` fait 40 octets et le nom commence au 5e. Un texte se termine par un octet `00`, et la place restante est remplie avec des octets `FD`. Les tailles de toutes les fiches sont dans la table `TABLES` de [fabstyle_tool.py](../outils/fabstyle_tool.py).
+
 ## La règle
 
 1. Lire le champ et décoder le texte japonais.

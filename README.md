@@ -10,9 +10,9 @@ Ce dépôt explique comment la traduction a été faite, étape par étape.
 | Partie | État |
 | --- | --- |
 | Explication de la méthode | Disponible dans [docs/](docs/) |
-| Scripts Python | À venir, branche `outils` |
-| Textes traduits | À venir, branche `traduction` |
-| Scripts de retouche des images | À venir, branche `images` |
+| Outil Python pour les textes | Disponible dans [outils/](outils/) |
+| Textes français | Disponibles dans [traduction/](traduction/) |
+| Scripts de retouche des images | Non conservés, méthode expliquée dans [docs/4-images.md](docs/4-images.md) |
 | Patch à appliquer sur sa propre ROM | À venir |
 
 ## Ce qui est traduit
@@ -38,14 +38,25 @@ Ce dépôt explique comment la traduction a été faite, étape par étape.
 4. [Les images](docs/4-images.md)
 5. [Les vérifications et les erreurs rencontrées](docs/5-verifications.md)
 
+## Essayer
+
+Avec sa propre ROM japonaise :
+
+```
+pip install -r outils/requirements.txt
+python3 outils/fabstyle_tool.py insert MaROM.nds traduction/ FabStyle_FR.nds
+```
+
+On obtient les textes en français. Les boutons et menus dessinés restent en japonais, car l'outil ne modifie pas les images. L'outil n'a pas encore été essayé sur la ROM japonaise.
+
 ## Les branches
 
 | Branche | Contenu |
 | --- | --- |
-| `main` | La présentation et la méthode |
-| `outils` | Les scripts d'extraction et de réinsertion |
-| `traduction` | Les textes français |
-| `images` | Les scripts qui redessinent les boutons et les menus |
+| `main` | Tout ce qui est prêt : méthode, outil et textes |
+| `outils` | Le travail sur l'outil d'extraction et de réinsertion |
+| `traduction` | Le travail sur les textes français |
+| `images` | Réservée aux futurs scripts pour les images |
 
 ## Crédits
 
