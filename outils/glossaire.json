@@ -1,0 +1,80 @@
+{
+  "version": "1.0",
+  "description": "Glossaire canonique de la traduction francaise de FabStyle (NDS). Utilise par outils/qa_linter.py pour detecter les derives terminologiques.",
+  "termes": [
+    {
+      "canonique": "Leo",
+      "categorie": "personnage",
+      "variantes_interdites": ["Reo"],
+      "note": "Nom canonique dans persondata (Leo Natsuki). Eviter la romanisation Reo."
+    },
+    {
+      "canonique": "Mailing",
+      "categorie": "promotion",
+      "variantes_interdites": ["Publipostage"],
+      "note": "Nom de promotion dans strategydata[5] et msgsec048[26]."
+    },
+    {
+      "canonique": "Pub en ligne",
+      "categorie": "promotion",
+      "variantes_interdites": ["Pub Internet"],
+      "note": "Nom de promotion dans strategydata[6] et msgsec048[27]."
+    },
+    {
+      "canonique": "Liquidation",
+      "categorie": "promotion",
+      "variantes_interdites": ["Soldes de stock"],
+      "note": "Nom de promotion dans strategydata[3]."
+    },
+    {
+      "canonique": "Salon",
+      "categorie": "promotion",
+      "variantes_interdites": ["Foire"],
+      "note": "Nom de promotion dans strategydata[9] et msgsec048[30]. A verifier avec le texte japonais pour msgsec004[164]."
+    },
+    {
+      "canonique": "Defile en salle",
+      "categorie": "promotion",
+      "variantes_interdites": ["Show en magasin"],
+      "note": "Nom de promotion dans strategydata[10] et msgsec048[31]. A verifier avec le texte japonais pour msgsec004[169]."
+    },
+    {
+      "canonique": "Academie",
+      "categorie": "lieu",
+      "variantes_interdites": ["Academy"],
+      "note": "Verifier si l'anglais 'Fashion Academy' (nom propre) ou 'Academy' (titre musical dans msgsec049[20]) est volontaire."
+    },
+    {
+      "canonique": "yens",
+      "categorie": "monnaie",
+      "variantes_interdites": [],
+      "variantes_regex": [
+        "\\b(?:[2-9]|\\d{2,}|1[,\\s]\\d{3})(?:[,\\s]\\d{3})*\\s+yen\\b",
+        "\\b\\d{1,3},\\d{3}(?:,\\d{3})*\\s+yens\\b"
+      ],
+      "note": "Accord au pluriel ('yens') et separateur de milliers a la francaise (espace, ex. '500 000 yens') apres un montant > 1."
+    }
+  ],
+  "cas_a_valider": [
+    {
+      "terme": "Fashion Academy / Academy",
+      "emplacements": ["msgsec005[12..19]", "msgsec049[20]", "dictionarystrdata[1, 18]"],
+      "raison": "'Fashion Academy' est le nom propre de l'ecole dans le glossaire du jeu et 'Academy' dans msgsec049[20] est un titre de piste musicale."
+    },
+    {
+      "terme": "Foire / Show en magasin",
+      "emplacements": ["msgsec004[164]", "msgsec004[169]"],
+      "raison": "Correspondance probable avec strategydata[9] ('Salon') et strategydata[10] ('Defile en salle'), a confirmer sur la ROM japonaise."
+    },
+    {
+      "terme": "RACHEL / Rakel",
+      "emplacements": ["branddata[13]"],
+      "raison": "Ecart entre le champ 'nom' et le champ 'lecture' (tri phonetique d'origine)."
+    },
+    {
+      "terme": "Violet / Murasaki",
+      "emplacements": ["shopdata[7]"],
+      "raison": "Ecart entre le champ 'nom' et le champ 'lecture' (tri phonetique d'origine)."
+    }
+  ]
+}
