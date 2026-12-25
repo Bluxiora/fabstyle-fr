@@ -1,0 +1,14 @@
+# Fichiers du jeu : ne jamais les publier (droits de Koei Tecmo Games)
+*.nds
+*.srl
+*.sav
+*.dsv
+*.zip
+*.7z
+extrait/
+textes_ja.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/

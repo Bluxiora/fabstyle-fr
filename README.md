@@ -1,0 +1,54 @@
+# FabStyle en français
+
+Traduction française non officielle de **FabStyle** (ファブスタイル), un jeu Nintendo DS sorti uniquement au Japon.
+Ce dépôt explique comment la traduction a été faite, étape par étape.
+
+> **La ROM n'est pas ici et n'y sera pas.** Le jeu appartient à Koei Tecmo Games. Il faut posséder sa propre copie.
+
+## État du dépôt
+
+| Partie | État |
+| --- | --- |
+| Explication de la méthode | Disponible dans [docs/](docs/) |
+| Scripts Python | À venir, branche `outils` |
+| Textes traduits | À venir, branche `traduction` |
+| Scripts de retouche des images | À venir, branche `images` |
+| Patch à appliquer sur sa propre ROM | À venir |
+
+## Ce qui est traduit
+
+- Les 16 879 messages de dialogue, répartis dans 147 fichiers.
+- Les noms : 555 objets et vêtements, 282 personnages et métiers, plus les marques, boutiques, coiffures et maquillages.
+- Les 304 entrées du glossaire et les mails.
+- Les boutons, menus et étiquettes dessinés dans les images.
+
+## Limites connues
+
+- Le résultat **n'a pas été testé sur émulateur ni sur console** pendant la traduction. Des textes peuvent déborder à l'écran.
+- Les textes sont **sans accents** : la police du jeu n'a pas été trouvée, et elle n'en contient probablement pas.
+- Les voix et les 17 vidéos restent en japonais.
+- Beaucoup de phrases sont raccourcies pour tenir dans les boîtes de dialogue.
+- Quelques questions de quiz fondées sur des mots japonais perdent un peu de leur sens.
+
+## La méthode
+
+1. [Vue d'ensemble](docs/1-vue-d-ensemble.md)
+2. [Les dialogues](docs/2-dialogues.md)
+3. [Les noms, le glossaire et les mails](docs/3-donnees.md)
+4. [Les images](docs/4-images.md)
+5. [Les vérifications et les erreurs rencontrées](docs/5-verifications.md)
+
+## Les branches
+
+| Branche | Contenu |
+| --- | --- |
+| `main` | La présentation et la méthode |
+| `outils` | Les scripts d'extraction et de réinsertion |
+| `traduction` | Les textes français |
+| `images` | Les scripts qui redessinent les boutons et les menus |
+
+## Crédits
+
+Projet de [Bluxiora](https://github.com/Bluxiora). L'analyse de la ROM, le code et la traduction ont été réalisés avec Claude, l'IA d'Anthropic.
+
+Projet de fan, sans lien avec Koei Tecmo Games ni Nintendo.
