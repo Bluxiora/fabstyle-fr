@@ -311,20 +311,24 @@ def verifier_longueurs_dialogue(
                 )
 
 
-def compiler_glossaire(chemin_glossaire: Path) -> list[tuple[str, re.Pattern[str], str]]:
+def compiler_glossaire(
+    chemin_glossaire: Path,
+) -> list[tuple[str, re.Pattern[str], list[str], set[str]]]:
     if not chemin_glossaire.exists():
         return []
     brut = json.loads(chemin_glossaire.read_text(encoding="utf-8"))
-    regles: list[tuple[str, re.Pattern[str], str]] = []
+    regles: list[tuple[str, re.Pattern[str], list[str], set[str]]] = []
     for entree in brut.get("termes", []):
         canonique = entree["canonique"]
         flags = re.IGNORECASE if entree.get("insensible_casse", False) else 0
+        exceptions = entree.get("exceptions", [])
+        emplacements_ignores = set(entree.get("emplacements_ignores", []))
         for variante in entree.get("variantes_interdites", []):
             motif = re.compile(rf"\b{re.escape(variante)}\b", flags)
-            regles.append((canonique, motif, variante))
+            regles.append((canonique, motif, exceptions, emplacements_ignores))
         for motif_brut in entree.get("variantes_regex", []):
             motif = re.compile(motif_brut, flags)
-            regles.append((canonique, motif, motif_brut))
+            regles.append((canonique, motif, exceptions, emplacements_ignores))
     return regles
 
 
@@ -332,13 +336,19 @@ def verifier_glossaire(
     texte: str,
     fichier: str,
     emplacement: str,
-    regles: list[tuple[str, re.Pattern[str], str]],
+    regles: list[tuple[str, re.Pattern[str], list[str], set[str]]],
     severite_glossaire: str,
     constats: list[Constat],
 ) -> None:
     visible = RE_INVISIBLE.sub("", texte)
-    for canonique, motif, _ in regles:
-        match = motif.search(visible)
+    visible_normalise = re.sub(r"\s+", " ", visible)
+    for canonique, motif, exceptions, emplacements_ignores in regles:
+        if emplacement in emplacements_ignores:
+            continue
+        texte_filtre = visible_normalise
+        for exc in exceptions:
+            texte_filtre = texte_filtre.replace(exc, "")
+        match = motif.search(texte_filtre)
         if match:
             constats.append(
                 Constat(
@@ -354,7 +364,7 @@ def verifier_glossaire(
 
 def analyser_dialogues(
     chemin: Path,
-    regles_glossaire: list[tuple[str, re.Pattern[str], str]],
+    regles_glossaire: list[tuple[str, re.Pattern[str], list[str], set[str]]],
     severite_glossaire: str,
     constats: list[Constat],
 ) -> dict[str, int]:
@@ -398,7 +408,7 @@ def analyser_dialogues(
 
 def analyser_donnees(
     chemin: Path,
-    regles_glossaire: list[tuple[str, re.Pattern[str], str]],
+    regles_glossaire: list[tuple[str, re.Pattern[str], list[str], set[str]]],
     severite_glossaire: str,
     constats: list[Constat],
 ) -> dict[str, int]:
