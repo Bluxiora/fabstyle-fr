@@ -29,7 +29,6 @@ Ce dépôt explique comment la traduction a été faite, étape par étape.
 - Les voix et les 17 vidéos restent en japonais.
 - Les liens vers le glossaire fonctionnent, mais dans 183 messages le mot concerné n'est pas coloré.
 - Quelques enseignes de décor restent en japonais.
-- Les petites images du tutoriel et les schémas des cours sont encore en japonais (correction en cours).
 - Beaucoup de phrases sont raccourcies pour tenir dans les boîtes de dialogue.
 - Quelques questions de quiz fondées sur des mots japonais perdent un peu de leur sens.
 

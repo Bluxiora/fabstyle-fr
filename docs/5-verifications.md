@@ -7,7 +7,7 @@
 - Les 16 879 messages sont présents et leurs offsets sont valides.
 - Plus aucun kana ni kanji dans les dialogues, hors guillemets japonais et espaces pleine largeur.
 - Les fichiers de `GameData` gardent leur taille.
-- 325 fichiers sur 3 737 ont changé : 147 fichiers de dialogues, 17 fichiers de données et 161 fichiers graphiques.
+- 328 fichiers sur 3 737 ont changé : 147 fichiers de dialogues, 17 fichiers de données et 164 fichiers graphiques.
 - Les fichiers graphiques modifiés se décompressent correctement.
 - Aucun code de format (`%s`…) n'a été ajouté par rapport au japonais.
 - Sur DeSmuME : titre, introduction, choix du nom, création du personnage, tutoriel et ouverture de la boutique.

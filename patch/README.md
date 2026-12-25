@@ -22,7 +22,7 @@ xdelta3 -d -s "FabStyle (Japan).nds" FabStyle_FR.xdelta FabStyle_FR.nds
 | Fichier | Taille | SHA-1 |
 | --- | --- | --- |
 | ROM japonaise de départ | 268 435 456 octets | `aea593b674b8c463cf1506cce2b4ce122da60f8e` |
-| ROM française obtenue | 249 517 256 octets | `1b2a92bc86ef3616ae20f1e0e544c250e6c086eb` |
+| ROM française obtenue | 249 507 016 octets | `fe48730fe554d06b79fb9b96923bf909e4ccdd77` |
 
 Sur Mac, la commande `shasum fichier.nds` affiche le SHA-1. Si le patch est refusé, la ROM de départ n'est probablement pas la même.
 
