@@ -12,7 +12,7 @@ Ce dépôt explique comment la traduction a été faite, étape par étape.
 | Explication de la méthode | Disponible dans [docs/](docs/) |
 | Outil Python pour les textes | Disponible dans [outils/](outils/) |
 | Textes français | Disponibles dans [traduction/](traduction/) |
-| Scripts de retouche des images | Non conservés, méthode expliquée dans [docs/4-images.md](docs/4-images.md) |
+| Scripts de retouche des images | Non publiés, méthode expliquée dans [docs/4-images.md](docs/4-images.md) |
 | Patch à appliquer sur sa propre ROM | Disponible dans [patch/](patch/) |
 
 ## Ce qui est traduit
@@ -24,10 +24,12 @@ Ce dépôt explique comment la traduction a été faite, étape par étape.
 
 ## Limites connues
 
-- Le résultat **n'a pas été testé sur émulateur ni sur console** pendant la traduction. Des textes peuvent déborder à l'écran.
-- Les textes sont **sans accents** : la police du jeu n'a pas été trouvée, et elle n'en contient probablement pas.
+- Seul **le début du jeu a été rejoué** sur émulateur (DeSmuME) pour contrôler l'affichage. La suite a été vérifiée dans les fichiers : un défaut d'affichage reste possible.
+- Les textes sont **sans accents** : le jeu ne les affiche pas.
 - Les voix et les 17 vidéos restent en japonais.
-- Les mots des dialogues ne sont plus colorés ni reliés au glossaire, car ces codes ont été retirés pendant la traduction.
+- Les liens vers le glossaire fonctionnent, mais dans 183 messages le mot concerné n'est pas coloré.
+- Quelques enseignes de décor restent en japonais.
+- Les petites images du tutoriel et les schémas des cours sont encore en japonais (correction en cours).
 - Beaucoup de phrases sont raccourcies pour tenir dans les boîtes de dialogue.
 - Quelques questions de quiz fondées sur des mots japonais perdent un peu de leur sens.
 
