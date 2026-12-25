@@ -7,7 +7,8 @@
 - Les 16 879 messages sont présents et leurs offsets sont valides.
 - Plus aucun kana ni kanji dans les dialogues, hors guillemets japonais et espaces pleine largeur.
 - Les fichiers de `GameData` gardent leur taille.
-- Les 313 fichiers d'images modifiés se décompressent correctement.
+- 313 fichiers sur 3 737 ont changé : 147 fichiers de dialogues, 17 fichiers de données et 149 fichiers graphiques.
+- Les fichiers graphiques modifiés se décompressent correctement.
 
 ## Ce qui n'a pas été vérifié
 

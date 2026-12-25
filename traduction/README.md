@@ -7,7 +7,7 @@ Les textes français, extraits de la ROM traduite.
 
 ## Corriger un texte
 
-- Garder les codes comme `\u0005` ou `\u001b` : le jeu s'en sert pour les pauses et les couleurs.
+- Garder les codes comme `\u0005` ou `\u001b` : le jeu s'en sert pour les pauses et l'affichage.
 - `\n` est un retour à la ligne.
 - Ne pas ajouter ni supprimer de message : leur ordre compte.
 - Ne pas mettre d'accents.

@@ -13,12 +13,14 @@ Les messages contiennent des codes que le jeu interprète. Il faut les conserver
 | Code | Rôle |
 | --- | --- |
 | `\n` | Retour à la ligne |
-| `\x1bK` … `\x1bH` | Changement de couleur |
+| `\x1bK` … `\x1bH` | Affiche les kana en katakana, puis revient aux hiragana |
+| `\x1bC9` … `\x1bC1` | Met un mot en couleur, puis revient à la couleur normale |
+| `\x1bh0001` | Probablement un lien vers une entrée du glossaire (ici la n° 1, « Academie ») |
 | `\x05\x05\x05` | Pause ou fin de réplique |
 | `\x02` | Compteurs et codes de nom |
 | `%s` | Texte inséré par le jeu, comme le nom du joueur |
 
-Des marqueurs comme `C9`, `C1` et `h0006` entourent certains mots. Leur rôle n'a pas été identifié et ils ont été retirés. Il est possible que cela supprime des liens vers le glossaire : c'est à vérifier en jeu.
+Les codes K et H ne servent qu'au japonais : ils ont disparu avec lui. Les codes de couleur et de glossaire ont été retirés faute de connaître leur rôle, compris seulement après coup en comparant les deux ROM. La version française n'a donc plus de mots colorés ni de liens vers le glossaire dans les dialogues. C'est une amélioration possible.
 
 ## Le travail
 

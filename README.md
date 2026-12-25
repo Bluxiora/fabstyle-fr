@@ -13,7 +13,7 @@ Ce dépôt explique comment la traduction a été faite, étape par étape.
 | Outil Python pour les textes | Disponible dans [outils/](outils/) |
 | Textes français | Disponibles dans [traduction/](traduction/) |
 | Scripts de retouche des images | Non conservés, méthode expliquée dans [docs/4-images.md](docs/4-images.md) |
-| Patch à appliquer sur sa propre ROM | À venir |
+| Patch à appliquer sur sa propre ROM | Disponible dans [patch/](patch/) |
 
 ## Ce qui est traduit
 
@@ -27,6 +27,7 @@ Ce dépôt explique comment la traduction a été faite, étape par étape.
 - Le résultat **n'a pas été testé sur émulateur ni sur console** pendant la traduction. Des textes peuvent déborder à l'écran.
 - Les textes sont **sans accents** : la police du jeu n'a pas été trouvée, et elle n'en contient probablement pas.
 - Les voix et les 17 vidéos restent en japonais.
+- Les mots des dialogues ne sont plus colorés ni reliés au glossaire, car ces codes ont été retirés pendant la traduction.
 - Beaucoup de phrases sont raccourcies pour tenir dans les boîtes de dialogue.
 - Quelques questions de quiz fondées sur des mots japonais perdent un peu de leur sens.
 
@@ -38,16 +39,12 @@ Ce dépôt explique comment la traduction a été faite, étape par étape.
 4. [Les images](docs/4-images.md)
 5. [Les vérifications et les erreurs rencontrées](docs/5-verifications.md)
 
-## Essayer
+## Jouer en français
 
-Avec sa propre ROM japonaise :
+1. [Télécharger le patch](https://github.com/Bluxiora/fabstyle-fr/raw/main/patch/FabStyle_FR.xdelta).
+2. L'appliquer à sa propre copie du jeu japonais en suivant le [mode d'emploi](patch/README.md).
 
-```
-pip install -r outils/requirements.txt
-python3 outils/fabstyle_tool.py insert MaROM.nds traduction/ FabStyle_FR.nds
-```
-
-On obtient les textes en français. Les boutons et menus dessinés restent en japonais, car l'outil ne modifie pas les images. L'outil n'a pas encore été essayé sur la ROM japonaise.
+Pour modifier les textes soi-même, voir l'[outil Python](outils/README.md).
 
 ## Les branches
 

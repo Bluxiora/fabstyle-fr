@@ -18,8 +18,8 @@ L'outil refuse un texte trop long pour sa place, un caractère que le jeu ne con
 
 - Sur la ROM française, extraire puis réinsérer redonne un fichier identique, octet pour octet.
 - Si l'on remplace tous les textes par « X » avant de réinsérer le français, tous les dialogues et toutes les données reviennent à l'identique. Seul le remplissage des mails vides change.
-- L'outil n'a pas encore été essayé sur la ROM japonaise d'origine.
+- Sur la ROM japonaise d'origine, insérer les textes français donne exactement les mêmes fichiers de textes que dans la ROM française.
 
-Cet outil est une réécriture : les scripts utilisés pendant la traduction n'ont pas été conservés. Il ne modifie pas les images, donc les boutons dessinés restent en japonais.
+Cet outil est une réécriture : les scripts utilisés pendant la traduction n'ont pas été conservés. Il ne modifie pas les images, donc les boutons dessinés restent en japonais. Pour la version complète, utiliser le [patch](../patch/README.md).
 
 Voir [la méthode pour les dialogues](../docs/2-dialogues.md).
