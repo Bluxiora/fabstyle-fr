@@ -177,7 +177,7 @@ def verifier_controles_dialogue(
                 continue
             if re.match(r"^\x1bC[0-9]", reste):
                 couleur = reste[2]
-                if couleur == "1":
+                if couleur in ("1", "6"):
                     if not couleur_ouverte:
                         constats.append(
                             Constat(
@@ -185,7 +185,7 @@ def verifier_controles_dialogue(
                                 categorie="balise_esc_malformee",
                                 fichier=fichier,
                                 emplacement=emplacement,
-                                message="Balise de fin de couleur \\x1bC1 sans ouverture",
+                                message=f"Balise de fin de couleur \\x1bC{couleur} sans ouverture",
                                 extrait=extrait_court(texte),
                             )
                         )
@@ -251,7 +251,7 @@ def verifier_controles_dialogue(
                 categorie="balise_esc_malformee",
                 fichier=fichier,
                 emplacement=emplacement,
-                message="Balise couleur \\x1bC* non fermee par \\x1bC1",
+                message="Balise couleur \\x1bC* non fermee par \\x1bC1 ou \\x1bC6",
                 extrait=extrait_court(texte),
             )
         )
