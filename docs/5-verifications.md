@@ -21,7 +21,7 @@ Le jeu n'a pas été rejoué en entier. Après l'ouverture de la boutique, les c
 - **Repartir de la mauvaise image.** Un script relisait l'image d'origine au lieu de la version déjà traduite, et effaçait le travail précédent dans huit fichiers. Chaque étape doit partir du résultat de la précédente.
 - **Se fier à un scan de texte.** Il ne voit pas le japonais dessiné dans les images.
 - **Conclure trop vite.** Des données binaires ressemblent par hasard à du japonais, et l'inverse arrive aussi : il faut regarder.
-- **Laisser passer des accents.** Le jeu ne les affiche pas. Un contrôle automatique les repère avant l'insertion.
+- **Laisser passer des accents.** Le jeu ne les affiche pas. Un contrôle automatique (`python3 outils/qa_linter.py`) repère les accents, les codes de contrôle corrompus, les dépassements binaires et les écarts au glossaire avant l'insertion.
 - **Ne vérifier que les fichiers.** La première version du patch était valide, mais des milliers de pages dépassaient de la boîte de dialogue et les points d'interrogation étaient invisibles. Il faut regarder l'écran du jeu.
 
 ## Signaler un problème
